@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustSpan — Synthetic pilot</title>
+<style>
+:root{--navy:#173b46;--teal:#267e80;--gold:#e8c869;--paper:#f4f8f7;--muted:#526b72;--line:#c1d5d5;}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--navy);line-height:1.5}
+header{background:var(--navy);color:white;padding:32px 24px;border-top:6px solid var(--gold)}
+header div,main{max-width:1080px;margin:auto}h1{font-weight:650;margin:0;font-size:clamp(27px,4vw,46px);line-height:1.15}header p{color:#d9e8e8;margin-bottom:0}.eyebrow{color:var(--gold);font-weight:600;letter-spacing:.08em;font-size:13px}
+main{padding:24px 20px 44px}h2{margin:0 0 12px;font-size:22px}p{margin:0 0 12px}
+.note{border-left:4px solid var(--gold);background:#fff8e3;padding:14px 16px;margin-bottom:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
+.metric{font-size:35px;font-weight:720;line-height:1.15;margin:8px 0}.muted,small{color:var(--muted)}.tag{background:#e6f1ef;padding:3px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}td:not(:first-child),th:not(:first-child){text-align:right}
+.track{display:grid;grid-template-columns:minmax(110px,160px) 1fr minmax(55px,80px);gap:10px;align-items:center;margin:12px 0}
+.bar{height:15px;border-radius:3px;background:#e1ebeb;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.bar.gold i{background:#c5a54a}
+input[type=range]{width:100%;accent-color:var(--teal)}label{font-weight:600}summary{cursor:pointer;color:var(--teal)}
+.foot{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{margin-bottom:0}.grid{margin-bottom:20px}.panel{padding:14px}.tablewrap{overflow:auto}table{min-width:620px}.track{grid-template-columns:110px 1fr 55px}.metric{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div><div class="eyebrow">PERSONAL TWINS / TRUSTSPAN</div><h1>The Invisible Architecture of Trust</h1><p>Foundation · Frame · Façade — reproducible synthetic pilot</p></div></header>
+<main>
+<div class="note" id="note"></div>
+<div class="grid">
+<div class="card"><div class="kicker">Foundation · Measure</div><div id="leakage" class="metric"></div><p>Adaptive reduction in cumulative inference vs fixed permissions.</p><small>Proposed target: ≥30%</small></div>
+<div class="card"><div class="kicker">Façade · Enable</div><div id="utility" class="metric"></div><p>Adaptive task utility retained vs fixed permissions.</p><small>Proposed target: ≥90%</small></div>
+<div class="card"><div class="kicker">Frame · Verify</div><div id="integrity" class="metric"></div><p>Illustrative modification and truncation tests against a retained checkpoint.</p><small>Not proof that every read or copy was recorded.</small></div>
+</div>
+<div class="panel"><h2>Policy comparison</h2><div class="tablewrap"><table><thead><tr><th>Policy</th><th>Leakage</th><th>Task utility</th><th>Max posterior risk</th><th>Risk threshold exceeded</th></tr></thead><tbody id="comparison"></tbody></table></div><p class="foot">Leakage = expected posterior best-guess probability minus prior vulnerability. Utility = expected correct requested answers, with refusals counted as failures.</p></div>
+<div class="panel"><h2>Explore the sequence</h2><label for="week">Week <span id="chosenWeek"></span></label><input id="week" type="range" min="1" value="1"><p id="requestText" class="muted"></p><h3>Cumulative leakage (percentage points)</h3><div id="riskBars"></div><h3>Task utility</h3><div id="utilityBars"></div><p class="foot">This interface explores the already computed exhaustive enumeration, not a live patient system. Change the threshold or horizon by rerunning the command-line demo.</p></div>
+<div class="panel"><h2>What is verified?</h2><p>Each disclosure event in an illustrative transcript is hash-linked to the previous record. A separately retained final digest detects edits and truncation, including rehashed edits to the anchored transcript.</p><details><summary>View checkpoint and test outcomes</summary><pre id="frame" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><p class="foot">The hash chain does not guarantee completeness, authorized access, no copying, clinical validity or real-world confidentiality.</p></div>
+<p class="foot">All inputs and numbers are synthetic model outputs. This is a starting benchmark, not a validated health twin. Code and reproduction instructions accompany the repository.</p>
+</main>
+<script type="application/json" id="data">__TRUSTSPAN_DATA__</script>
+<script>
+const d=JSON.parse(document.getElementById('data').textContent);
+const names={unrestricted:"Unrestricted",fixed:"Fixed permissions",refusal_aware:"Refusal-aware",adaptive:"Adaptive façade"};
+const pc=x=>x===null?"N/A":(100*x).toFixed(1)+"%";
+const pp=x=>(100*x).toFixed(1)+" pp";
+const a=d.result.adaptive;
+document.getElementById("note").textContent="Pilot "+d.model_version+" · "+d.weeks+" synthetic weekly requests · recipient threshold "+pc(d.threshold)+". "+(d.pilot_meets_numerical_targets?"Numerical targets met in this pilot only.":"Numerical targets not met in this pilot. The research gap remains open.");
+document.getElementById("leakage").textContent=pc(a.leakage_reduction_vs_fixed);
+document.getElementById("utility").textContent=pc(a.utility_retention_vs_fixed);
+const keys=["alteration_detected","rehashed_alteration_detected","truncation_detected"];
+document.getElementById("integrity").textContent=keys.filter(k=>d.frame[k]).length+"/"+keys.length;
+let tbody=document.getElementById("comparison");
+Object.keys(names).forEach(k=>{let o=d.result[k],tr=document.createElement("tr");[names[k],pp(o.leakage),pc(o.utility),pc(o.worst_posterior),pc(o.threshold_breach_probability)].forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});tbody.append(tr)});
+let range=document.getElementById("week");range.max=d.weeks;range.value=d.weeks;
+function bar(target,name,val,max,formatted,adaptive){let e=document.createElement("div");e.className="track";let l=document.createElement("span");l.textContent=name;let b=document.createElement("div");b.className="bar"+(adaptive?" gold":"");let i=document.createElement("i");i.style.width=Math.max(0,Math.min(100,100*val/max))+"%";b.append(i);let out=document.createElement("span");out.textContent=formatted;out.style.textAlign="right";e.append(l,b,out);target.append(e)}
+function render(){let w=Number(range.value);document.getElementById("chosenWeek").textContent=w+" / "+d.weeks;document.getElementById("requestText").textContent="Requested signal: "+d.timeline.fixed[w-1].request;let rb=document.getElementById("riskBars"),ub=document.getElementById("utilityBars");rb.replaceChildren();ub.replaceChildren();Object.keys(names).forEach(k=>{let row=d.timeline[k][w-1];bar(rb,names[k],row.cumulative_leakage,1-d.prior_vulnerability,pp(row.cumulative_leakage),k==="adaptive");bar(ub,names[k],row.utility,1,pc(row.utility),k==="adaptive")})}
+range.addEventListener("input",render);render();
+document.getElementById("frame").textContent=JSON.stringify({checkpoint:d.frame.checkpoint,original_valid:d.frame.original_valid,alteration_detected:d.frame.alteration_detected,rehashed_alteration_detected:d.frame.rehashed_alteration_detected,truncation_detected:d.frame.truncation_detected},null,2);
+</script>
+</body></html>
