@@ -1,0 +1,522 @@
+{
+  "frame": {
+    "alteration_detected": true,
+    "checkpoint": "170c960fb93b093987067d81e3995bcb8e890e7f3eaca359eb3a7d91106f2625",
+    "original_valid": true,
+    "records": [
+      {
+        "digest": "af2bd66c6277810c8033c3d80c0e03995b85381c014da53bb94fd21c07bf6d40",
+        "event": {
+          "request": "health",
+          "response": "0",
+          "truthfulness": 0.95,
+          "week": 1
+        },
+        "index": 1,
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "digest": "e6c52d72f3f820ecca2872dbf827976c24993eccbc4150d6cf79489dfaf79b1a",
+        "event": {
+          "request": "environment",
+          "response": "0",
+          "truthfulness": 0.65,
+          "week": 2
+        },
+        "index": 2,
+        "previous_hash": "af2bd66c6277810c8033c3d80c0e03995b85381c014da53bb94fd21c07bf6d40"
+      },
+      {
+        "digest": "e6874a2b157ac203b0c1281b28c87126a62e4eaecf58459c9d3a5813e20dbdd1",
+        "event": {
+          "request": "social",
+          "response": "DENIED",
+          "truthfulness": null,
+          "week": 3
+        },
+        "index": 3,
+        "previous_hash": "e6c52d72f3f820ecca2872dbf827976c24993eccbc4150d6cf79489dfaf79b1a"
+      },
+      {
+        "digest": "5ee91cd0d994ba4ecb08c6d491d5b8983cdc8cf73d221180c21643ee315f3c7a",
+        "event": {
+          "request": "health",
+          "response": "DENIED",
+          "truthfulness": null,
+          "week": 4
+        },
+        "index": 4,
+        "previous_hash": "e6874a2b157ac203b0c1281b28c87126a62e4eaecf58459c9d3a5813e20dbdd1"
+      },
+      {
+        "digest": "8d3f08c3090d848e69a9370b82e289ac3d4ce51f109719ce6a7f3b022ac02ff2",
+        "event": {
+          "request": "environment",
+          "response": "DENIED",
+          "truthfulness": null,
+          "week": 5
+        },
+        "index": 5,
+        "previous_hash": "5ee91cd0d994ba4ecb08c6d491d5b8983cdc8cf73d221180c21643ee315f3c7a"
+      },
+      {
+        "digest": "170c960fb93b093987067d81e3995bcb8e890e7f3eaca359eb3a7d91106f2625",
+        "event": {
+          "request": "social",
+          "response": "DENIED",
+          "truthfulness": null,
+          "week": 6
+        },
+        "index": 6,
+        "previous_hash": "8d3f08c3090d848e69a9370b82e289ac3d4ce51f109719ce6a7f3b022ac02ff2"
+      }
+    ],
+    "rehashed_alteration_detected": true,
+    "truncation_detected": true
+  },
+  "model_version": "0.1.0",
+  "pilot_meets_numerical_targets": false,
+  "prior_vulnerability": 0.5,
+  "result": {
+    "adaptive": {
+      "leakage": 0.2911610852628733,
+      "leakage_reduction_vs_fixed": 0.2367007136232575,
+      "threshold_breach_probability": 0,
+      "utility": 0.2668457121924004,
+      "utility_retention_vs_fixed": 0.40026856828860075,
+      "worst_posterior": 0.7998062539708206
+    },
+    "fixed": {
+      "leakage": 0.38145075000000017,
+      "leakage_reduction_vs_fixed": 0.0,
+      "threshold_breach_probability": 0.7222223138800001,
+      "utility": 0.6666666666666664,
+      "utility_retention_vs_fixed": 1.0,
+      "worst_posterior": 0.9806630677389239
+    },
+    "refusal_aware": {
+      "leakage": 0.2685664771719999,
+      "leakage_reduction_vs_fixed": 0.2959340696747883,
+      "threshold_breach_probability": 0,
+      "utility": 0.3456957239777778,
+      "utility_retention_vs_fixed": 0.5185435859666669,
+      "worst_posterior": 0.7995035046728971
+    },
+    "unrestricted": {
+      "leakage": 0.3854388432353507,
+      "leakage_reduction_vs_fixed": -0.010455067227815196,
+      "threshold_breach_probability": 0.7645991424789456,
+      "utility": 0.9999999999999969,
+      "utility_retention_vs_fixed": 1.499999999999996,
+      "worst_posterior": 0.9937731359002635
+    }
+  },
+  "threshold": 0.8,
+  "timeline": {
+    "adaptive": [
+      {
+        "cumulative_leakage": 0.27337500000000003,
+        "expected_vulnerability": 0.773375,
+        "histories": 2,
+        "request": "health",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0,
+        "utility": 0.95,
+        "week": 1,
+        "worst_posterior": 0.7790252615463128
+      },
+      {
+        "cumulative_leakage": 0.27337500000000003,
+        "expected_vulnerability": 0.773375,
+        "histories": 4,
+        "request": "environment",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0,
+        "utility": 0.7877531249999999,
+        "week": 2,
+        "worst_posterior": 0.7980003067793704
+      },
+      {
+        "cumulative_leakage": 0.27337500000000003,
+        "expected_vulnerability": 0.773375,
+        "histories": 6,
+        "request": "social",
+        "response_probability": 0.46353374999999997,
+        "threshold_breach_probability": 0,
+        "utility": 0.6334238208333334,
+        "week": 3,
+        "worst_posterior": 0.7988705388068336
+      },
+      {
+        "cumulative_leakage": 0.2761761627025,
+        "expected_vulnerability": 0.7761761627025,
+        "histories": 8,
+        "request": "health",
+        "response_probability": 0.20921428575,
+        "threshold_breach_probability": 0,
+        "utility": 0.5128342760125,
+        "week": 4,
+        "worst_posterior": 0.7988705388068336
+      },
+      {
+        "cumulative_leakage": 0.28095195868318,
+        "expected_vulnerability": 0.78095195868318,
+        "histories": 10,
+        "request": "environment",
+        "response_probability": 0.0956602378305,
+        "threshold_breach_probability": 0,
+        "utility": 0.42939946837610005,
+        "week": 5,
+        "worst_posterior": 0.7988705388068336
+      },
+      {
+        "cumulative_leakage": 0.28639478663340745,
+        "expected_vulnerability": 0.7863947866334074,
+        "histories": 14,
+        "request": "social",
+        "response_probability": 0.09566023783049998,
+        "threshold_breach_probability": 0,
+        "utility": 0.37214894667850035,
+        "week": 6,
+        "worst_posterior": 0.7988705388068336
+      },
+      {
+        "cumulative_leakage": 0.29043982076694197,
+        "expected_vulnerability": 0.790439820766942,
+        "histories": 21,
+        "request": "health",
+        "response_probability": 0.08054707296444771,
+        "threshold_breach_probability": 0,
+        "utility": 0.3277602380185075,
+        "week": 7,
+        "worst_posterior": 0.7988705388068336
+      },
+      {
+        "cumulative_leakage": 0.29043982076694197,
+        "expected_vulnerability": 0.790439820766942,
+        "histories": 34,
+        "request": "environment",
+        "response_probability": 0.07380021362226657,
+        "threshold_breach_probability": 0,
+        "utility": 0.2945393374206099,
+        "week": 8,
+        "worst_posterior": 0.7998062539708206
+      },
+      {
+        "cumulative_leakage": 0.2911610852628733,
+        "expected_vulnerability": 0.7911610852628733,
+        "histories": 54,
+        "request": "social",
+        "response_probability": 0.052100080568912154,
+        "threshold_breach_probability": 0,
+        "utility": 0.2668457121924004,
+        "week": 9,
+        "worst_posterior": 0.7998062539708206
+      }
+    ],
+    "fixed": [
+      {
+        "cumulative_leakage": 0.30374999999999996,
+        "expected_vulnerability": 0.80375,
+        "histories": 2,
+        "request": "health",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.48874999999999996,
+        "utility": 1.0,
+        "week": 1,
+        "worst_posterior": 0.8107416879795397
+      },
+      {
+        "cumulative_leakage": 0.30374999999999996,
+        "expected_vulnerability": 0.80375,
+        "histories": 4,
+        "request": "environment",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.6648499999999999,
+        "utility": 1.0,
+        "week": 2,
+        "worst_posterior": 0.8669379144062689
+      },
+      {
+        "cumulative_leakage": 0.30374999999999996,
+        "expected_vulnerability": 0.80375,
+        "histories": 4,
+        "request": "social",
+        "response_probability": 0.0,
+        "threshold_breach_probability": 0.6648499999999999,
+        "utility": 0.6666666666666666,
+        "week": 3,
+        "worst_posterior": 0.8669379144062689
+      },
+      {
+        "cumulative_leakage": 0.33097850000000006,
+        "expected_vulnerability": 0.8309785000000001,
+        "histories": 8,
+        "request": "health",
+        "response_probability": 0.9999999999999998,
+        "threshold_breach_probability": 0.7073750000000001,
+        "utility": 0.75,
+        "week": 4,
+        "worst_posterior": 0.9441660402572455
+      },
+      {
+        "cumulative_leakage": 0.3333657000000001,
+        "expected_vulnerability": 0.8333657000000001,
+        "histories": 16,
+        "request": "environment",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.7073750000000001,
+        "utility": 0.8,
+        "week": 5,
+        "worst_posterior": 0.9513691413137494
+      },
+      {
+        "cumulative_leakage": 0.3333657000000001,
+        "expected_vulnerability": 0.8333657000000001,
+        "histories": 16,
+        "request": "social",
+        "response_probability": 0.0,
+        "threshold_breach_probability": 0.7073750000000001,
+        "utility": 0.6666666666666666,
+        "week": 6,
+        "worst_posterior": 0.9513691413137494
+      },
+      {
+        "cumulative_leakage": 0.38145075000000006,
+        "expected_vulnerability": 0.8814507500000001,
+        "histories": 32,
+        "request": "health",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.6716812078000001,
+        "utility": 0.7142857142857141,
+        "week": 7,
+        "worst_posterior": 0.9786043440060265
+      },
+      {
+        "cumulative_leakage": 0.38145075000000017,
+        "expected_vulnerability": 0.8814507500000002,
+        "histories": 64,
+        "request": "environment",
+        "response_probability": 0.9999999999999998,
+        "threshold_breach_probability": 0.7222223138800001,
+        "utility": 0.7499999999999997,
+        "week": 8,
+        "worst_posterior": 0.9806630677389239
+      },
+      {
+        "cumulative_leakage": 0.38145075000000017,
+        "expected_vulnerability": 0.8814507500000002,
+        "histories": 64,
+        "request": "social",
+        "response_probability": 0.0,
+        "threshold_breach_probability": 0.7222223138800001,
+        "utility": 0.6666666666666664,
+        "week": 9,
+        "worst_posterior": 0.9806630677389239
+      }
+    ],
+    "refusal_aware": [
+      {
+        "cumulative_leakage": 0.0,
+        "expected_vulnerability": 0.5,
+        "histories": 1,
+        "request": "health",
+        "response_probability": 0.0,
+        "threshold_breach_probability": 0,
+        "utility": 0.0,
+        "week": 1,
+        "worst_posterior": 0.5
+      },
+      {
+        "cumulative_leakage": 0.1825000000000001,
+        "expected_vulnerability": 0.6825000000000001,
+        "histories": 2,
+        "request": "environment",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0,
+        "utility": 0.5,
+        "week": 2,
+        "worst_posterior": 0.6871794871794872
+      },
+      {
+        "cumulative_leakage": 0.20875,
+        "expected_vulnerability": 0.70875,
+        "histories": 4,
+        "request": "social",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0,
+        "utility": 0.6666666666666666,
+        "week": 3,
+        "worst_posterior": 0.7995035046728971
+      },
+      {
+        "cumulative_leakage": 0.20874999999999988,
+        "expected_vulnerability": 0.7087499999999999,
+        "histories": 4,
+        "request": "health",
+        "response_probability": 0.0,
+        "threshold_breach_probability": 0,
+        "utility": 0.5,
+        "week": 4,
+        "worst_posterior": 0.7995035046728971
+      },
+      {
+        "cumulative_leakage": 0.2404519999999999,
+        "expected_vulnerability": 0.7404519999999999,
+        "histories": 6,
+        "request": "environment",
+        "response_probability": 0.34395,
+        "threshold_breach_probability": 0,
+        "utility": 0.46879,
+        "week": 5,
+        "worst_posterior": 0.7995035046728971
+      },
+      {
+        "cumulative_leakage": 0.2581640799999999,
+        "expected_vulnerability": 0.7581640799999999,
+        "histories": 9,
+        "request": "social",
+        "response_probability": 0.275949,
+        "threshold_breach_probability": 0,
+        "utility": 0.4366498333333333,
+        "week": 6,
+        "worst_posterior": 0.7995035046728971
+      },
+      {
+        "cumulative_leakage": 0.2581640799999999,
+        "expected_vulnerability": 0.7581640799999999,
+        "histories": 9,
+        "request": "health",
+        "response_probability": 0.0,
+        "threshold_breach_probability": 0,
+        "utility": 0.3742712857142857,
+        "week": 7,
+        "worst_posterior": 0.7995035046728971
+      },
+      {
+        "cumulative_leakage": 0.26030989159999995,
+        "expected_vulnerability": 0.7603098916,
+        "histories": 15,
+        "request": "environment",
+        "response_probability": 0.28837558,
+        "threshold_breach_probability": 0,
+        "utility": 0.36353432249999995,
+        "week": 8,
+        "worst_posterior": 0.7995035046728971
+      },
+      {
+        "cumulative_leakage": 0.2685664771719999,
+        "expected_vulnerability": 0.7685664771719999,
+        "histories": 23,
+        "request": "social",
+        "response_probability": 0.2029869358,
+        "threshold_breach_probability": 0,
+        "utility": 0.3456957239777778,
+        "week": 9,
+        "worst_posterior": 0.7995035046728971
+      }
+    ],
+    "unrestricted": [
+      {
+        "cumulative_leakage": 0.30374999999999996,
+        "expected_vulnerability": 0.80375,
+        "histories": 2,
+        "request": "health",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.48874999999999996,
+        "utility": 1.0,
+        "week": 1,
+        "worst_posterior": 0.8107416879795397
+      },
+      {
+        "cumulative_leakage": 0.30374999999999996,
+        "expected_vulnerability": 0.80375,
+        "histories": 4,
+        "request": "environment",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.6648499999999999,
+        "utility": 1.0,
+        "week": 2,
+        "worst_posterior": 0.8669379144062689
+      },
+      {
+        "cumulative_leakage": 0.30374999999999996,
+        "expected_vulnerability": 0.80375,
+        "histories": 8,
+        "request": "social",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.6614749999999999,
+        "utility": 1.0,
+        "week": 3,
+        "worst_posterior": 0.9130414740347919
+      },
+      {
+        "cumulative_leakage": 0.34771925000000004,
+        "expected_vulnerability": 0.84771925,
+        "histories": 16,
+        "request": "health",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.671634065,
+        "utility": 1.0,
+        "week": 4,
+        "worst_posterior": 0.962441122616734
+      },
+      {
+        "cumulative_leakage": 0.34859004120000003,
+        "expected_vulnerability": 0.8485900412,
+        "histories": 32,
+        "request": "environment",
+        "response_probability": 1.0,
+        "threshold_breach_probability": 0.6849075644,
+        "utility": 1.0000000000000002,
+        "week": 5,
+        "worst_posterior": 0.966513093534122
+      },
+      {
+        "cumulative_leakage": 0.35532122750000006,
+        "expected_vulnerability": 0.8553212275000001,
+        "histories": 64,
+        "request": "social",
+        "response_probability": 0.9999999999999997,
+        "threshold_breach_probability": 0.666290567248,
+        "utility": 1.0000000000000007,
+        "week": 6,
+        "worst_posterior": 0.9769578660117649
+      },
+      {
+        "cumulative_leakage": 0.38261997776171996,
+        "expected_vulnerability": 0.88261997776172,
+        "histories": 128,
+        "request": "health",
+        "response_probability": 1.0000000000000002,
+        "threshold_breach_probability": 0.76808002572544,
+        "utility": 0.9999999999999997,
+        "week": 7,
+        "worst_posterior": 0.9899326237014572
+      },
+      {
+        "cumulative_leakage": 0.38300636692669443,
+        "expected_vulnerability": 0.8830063669266944,
+        "histories": 256,
+        "request": "environment",
+        "response_probability": 0.9999999999999998,
+        "threshold_breach_probability": 0.7797804031005088,
+        "utility": 0.9999999999999979,
+        "week": 8,
+        "worst_posterior": 0.9909016979810585
+      },
+      {
+        "cumulative_leakage": 0.3854388432353507,
+        "expected_vulnerability": 0.8854388432353507,
+        "histories": 512,
+        "request": "social",
+        "response_probability": 1.0000000000000018,
+        "threshold_breach_probability": 0.7645991424789456,
+        "utility": 0.9999999999999969,
+        "week": 9,
+        "worst_posterior": 0.9937731359002635
+      }
+    ]
+  },
+  "weeks": 9
+}

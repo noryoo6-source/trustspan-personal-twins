@@ -1,0 +1,7 @@
+The synthetic benchmark output data (results.json and timeline.csv)
+are dedicated to the public domain under CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/
+Code and the report's implementation (including the HTML template) use MIT (LICENSE).
+The research narrative and reported findings are offered under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+No real personal or patient data is included.
