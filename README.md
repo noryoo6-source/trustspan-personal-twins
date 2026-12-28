@@ -1,7 +1,7 @@
 # Personal Twins: The Invisible Architecture of Trust
 
 **TrustSpan™ — Foundation · Frame · Façade (FFF)**  
-Research lead: Patcharin Gruenert
+
 
 > Make the invisible visible. Make sharing a choice. Make trust the foundation.
 
