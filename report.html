@@ -1,59 +1,307 @@
 <!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 TrustSpan contributors -->
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Template for report.html. trustspan.py inserts the results; do not type numbers in here. -->
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrustSpan — Synthetic pilot</title>
+<title>TrustSpan &mdash; Synthetic pilot</title>
 <style>
-:root{--navy:#173b46;--teal:#267e80;--gold:#e8c869;--paper:#f4f8f7;--muted:#526b72;--line:#c1d5d5;}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--navy);line-height:1.5}
-header{background:var(--navy);color:white;padding:32px 24px;border-top:6px solid var(--gold)}
-header div,main{max-width:1080px;margin:auto}h1{font-weight:650;margin:0;font-size:clamp(27px,4vw,46px);line-height:1.15}header p{color:#d9e8e8;margin-bottom:0}.eyebrow{color:var(--gold);font-weight:600;letter-spacing:.08em;font-size:13px}
-main{padding:24px 20px 44px}h2{margin:0 0 12px;font-size:22px}p{margin:0 0 12px}
-.note{border-left:4px solid var(--gold);background:#fff8e3;padding:14px 16px;margin-bottom:24px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:20px}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal);text-transform:uppercase}
-.metric{font-size:35px;font-weight:720;line-height:1.15;margin:8px 0}.muted,small{color:var(--muted)}.tag{background:#e6f1ef;padding:3px 8px;border-radius:4px;font-size:12px;white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}td:not(:first-child),th:not(:first-child){text-align:right}
-.track{display:grid;grid-template-columns:minmax(110px,160px) 1fr minmax(55px,80px);gap:10px;align-items:center;margin:12px 0}
-.bar{height:15px;border-radius:3px;background:#e1ebeb;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.bar.gold i{background:#c5a54a}
-input[type=range]{width:100%;accent-color:var(--teal)}label{font-weight:600}summary{cursor:pointer;color:var(--teal)}
-.foot{font-size:13px;color:var(--muted);margin-top:18px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.card{margin-bottom:0}.grid{margin-bottom:20px}.panel{padding:14px}.tablewrap{overflow:auto}table{min-width:620px}.track{grid-template-columns:110px 1fr 55px}.metric{font-size:29px}}
+:root{--navy:#173b46;--teal:#1d6f71;--gold:#e8c869;--paper:#f4f8f7;--muted:#4c656c;--line:#c9d9d9;--soft:#e9f1f0;--miss:#9a3b1f;--missbg:#fbeee8;--ok:#1b6b46;--okbg:#e6f3ec;
+--c-unrestricted:#7b8a8f;--c-fixed:#3b62b8;--c-refusal_aware:#b5476f;--c-adaptive:#c98500;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:36px 20px 40px;border-top:6px solid var(--gold)}
+header>div,main{max-width:1080px;margin:auto}
+h1{font-weight:650;margin:6px 0 12px;font-size:clamp(29px,4.4vw,46px);line-height:1.12;text-wrap:balance}
+h2{margin:0 0 8px;font-size:23px;line-height:1.25;text-wrap:balance}
+h3{margin:0 0 2px;font-size:16px}
+p{margin:0 0 12px;max-width:78ch;text-wrap:pretty}
+.eyebrow{color:var(--gold);font-weight:600;letter-spacing:.08em;font-size:13px}
+header p{color:#d9e8e8;font-size:18px;margin:0;max-width:66ch}
+main{padding:28px 20px 48px}
+section{margin-bottom:36px}
+.muted,.foot{color:var(--muted)}
+.foot{font-size:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.result h2{margin-top:10px}
+.result p:last-child{margin-bottom:0}
+.status{display:inline-block;font-size:14px;font-weight:650;border-radius:4px;padding:2px 9px;background:var(--missbg);color:var(--miss)}
+.status.met{background:var(--okbg);color:var(--ok)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+.card{display:flex;flex-direction:column}
+.kicker{font-size:14px;font-weight:650;color:var(--teal);margin-bottom:6px}
+.card h3{font-size:18px;line-height:1.3}
+.metric{font-size:38px;font-weight:700;line-height:1.1;margin:14px 0 2px;font-variant-numeric:tabular-nums}
+.card p{margin:0 0 12px}
+.card .foot{margin:auto 0 0}
+.meter{position:relative;height:10px;background:var(--soft);border-radius:5px;margin:8px 0 34px}
+.meter i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.meter b{position:absolute;top:-4px;height:18px;border-left:2px solid var(--navy)}
+.meter span{position:absolute;top:16px;font-size:13px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.pips{display:flex;gap:6px;margin:8px 0 34px}.pips i{flex:1;height:10px;border-radius:5px;background:var(--soft)}.pips i.on{background:var(--teal)}
+.control{margin:18px 0 8px}
+label{font-weight:650}
+input[type=range]{display:block;width:100%;height:32px;margin:4px 0;accent-color:var(--teal);cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:3px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:20px}
+.charts>div{min-width:0}
+svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+svg text{font-size:13px;fill:var(--muted)}
+.key{list-style:none;padding:0;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.key li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--soft)}
+.key svg{cursor:auto}.key strong{font-weight:650}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:13px 10px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-size:14px;font-weight:600;vertical-align:bottom;line-height:1.35}
+th:first-child{text-align:left;padding-left:0;width:36%}
+tbody th{font-weight:650}
+tbody tr:last-child>*{border-bottom:0}
+td small,th small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
+.chain{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.chain li{border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.45}
+.chain li.seal{border-color:var(--navy);background:var(--navy);color:#fff}
+.chain b{display:block}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.tests{list-style:none;padding:0;margin:20px 0}
+.tests li{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--soft)}
+.tests .status{white-space:nowrap}
+.limits{margin:0;padding-left:20px;max-width:70ch}.limits li{margin-bottom:8px}
+dl{margin:12px 0 0}dt{font-weight:650}dd{margin:0 0 12px;max-width:70ch}
+details{margin-top:14px}summary{cursor:pointer;color:var(--teal);font-weight:600;padding:6px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:14px;border-radius:6px}
+.update{border:2px solid #0057ff;border-radius:10px;padding:16px 22px;color:#0047d6;background:#fff}.update h2{font-size:18px;margin-bottom:4px}.update p{margin-bottom:6px}.update p:last-child{margin:0}
+.guess{display:grid;grid-template-columns:minmax(130px,auto) 1fr 64px;gap:12px 16px;align-items:center;margin:18px 0 16px;font-variant-numeric:tabular-nums}
+.guess div{height:26px;background:var(--soft);border-radius:4px}.guess i{display:block;height:100%;border-radius:4px;background:#9db3b5}.guess i.after{background:var(--teal)}
+.guess strong{text-align:right;font-size:18px}
+.facade{margin:20px 0 14px;overflow-x:auto}
+.floor{display:grid;gap:4px 16px;grid-template-columns:150px 1fr;align-items:center;padding:12px 0;border-top:1px solid var(--soft)}
+.floor>b{font-weight:650}
+.windows{display:grid;gap:6px;grid-auto-flow:column;grid-auto-columns:minmax(26px,1fr);text-align:center;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pane{height:46px;background:var(--navy);border:3px solid var(--navy);border-radius:3px;margin-bottom:3px;display:flex;justify-content:center}
+.pane i{display:block;height:100%;background:var(--gold)}
+.weeks{padding:0 0 8px;border:0;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+.grid,.charts{grid-template-columns:minmax(0,1fr)}.box{padding:18px 16px}
+.floor{grid-template-columns:minmax(0,1fr)}.windows{gap:3px}.pane{height:34px;border-width:2px}.guess{grid-template-columns:1fr auto;grid-auto-flow:row dense;gap:4px 12px}.guess div{grid-column:1/-1;grid-row:auto;height:20px;margin-bottom:8px}
+svg text{font-size:17px}.key svg text{font-size:13px}
+table,tbody,tr,td,tbody th{display:block;width:auto}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody th,td{padding:0;border:0;text-align:left}
+tbody th:first-child{width:auto}
+tbody tr{padding:14px 0;border-bottom:1px solid var(--line)}tbody tr:last-child{border:0;padding-bottom:0}
+td{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin-top:7px}
+td::before{content:attr(data-label);color:var(--muted);font-size:14px}
+td small{grid-column:1/-1;text-align:right}}
+@media print{body{background:#fff}header{color:var(--navy);background:none;padding-top:16px}header p,.eyebrow{color:var(--muted)}.box,.card,tr{break-inside:avoid}.control input{display:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header><div><div class="eyebrow">PERSONAL TWINS / TRUSTSPAN</div><h1>The Invisible Architecture of Trust</h1><p>Foundation · Frame · Façade — reproducible synthetic pilot</p></div></header>
+<header><div>
+<div class="eyebrow">PERSONAL TWINS / TRUSTSPAN</div>
+<h1>The Invisible Architecture of Trust</h1>
+<p>Each time a person shares a little health information, someone may learn more than was intended. This reproducible pilot measures how much, using synthetic data.</p>
+</div></header>
 <main>
-<div class="note" id="note"></div>
+<noscript><p class="box">This page needs JavaScript to show the results. The same numbers are in results.json.</p></noscript>
+<div class="box" id="problem" hidden><h2>This is the blank form</h2><p>To see the results, open <code>report.html</code> instead. This file, <code>report_template.html</code>, is used by the code to build that page each time <code>python trustspan.py</code> runs.</p></div>
+<div id="report" hidden>
+
+<section class="update" aria-label="Change notice">
+<h2>Page updated on 29 December 2026. The results are unchanged.</h2>
+<p>Only the presentation and explanations changed: the main result comes first, new drawings and charts show each week, and terms are explained in plain words. The model, its calculations and the published pilot results are the same as before.</p>
+</section>
+
+<section class="box result">
+<span class="status" id="resultStatus"></span>
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+<p id="resultCompare"></p>
+<p id="resultMeaning"></p>
+<p class="foot" id="note"></p>
+</section>
+
+<section class="box" id="example">
+<h2>What &ldquo;leakage&rdquo; means</h2>
+<p id="exampleText"></p>
+<div class="guess" id="guess"></div>
+<p class="foot">These are averages over all possible answers, for an invented person. The difference between the two bars is the leakage.</p>
+</section>
+
+<section>
+<h2>Three layers, like a building</h2>
+<p class="muted">Foundation and Fa&ccedil;ade compare the adaptive fa&ccedil;ade with fixed permissions, where the same types of information are always shared or always refused.</p>
 <div class="grid">
-<div class="card"><div class="kicker">Foundation · Measure</div><div id="leakage" class="metric"></div><p>Adaptive reduction in cumulative inference vs fixed permissions.</p><small>Proposed target: ≥30%</small></div>
-<div class="card"><div class="kicker">Façade · Enable</div><div id="utility" class="metric"></div><p>Adaptive task utility retained vs fixed permissions.</p><small>Proposed target: ≥90%</small></div>
-<div class="card"><div class="kicker">Frame · Verify</div><div id="integrity" class="metric"></div><p>Illustrative modification and truncation tests against a retained checkpoint.</p><small>Not proof that every read or copy was recorded.</small></div>
+<div class="box card"><div class="kicker">Foundation &middot; Measure</div><h3>What can someone learn about me?</h3><div id="leakage" class="metric"></div><p>reduction in leakage compared with fixed permissions</p><div class="meter" id="leakageMeter"></div><p class="foot">Proposed target: at least 30%</p></div>
+<div class="box card"><div class="kicker">Frame &middot; Verify</div><h3>Can I check the record myself?</h3><div id="integrity" class="metric"></div><p>tampering tests detected in an example record</p><div class="pips" id="integrityPips"></div><p class="foot">Not proof that every read or copy was recorded.</p></div>
+<div class="box card"><div class="kicker">Fa&ccedil;ade &middot; Enable</div><h3>Is what I share still useful?</h3><div id="utility" class="metric"></div><p>of usefulness kept compared with fixed permissions</p><div class="meter" id="utilityMeter"></div><p class="foot">Proposed target: at least 90%</p></div>
 </div>
-<div class="panel"><h2>Policy comparison</h2><div class="tablewrap"><table><thead><tr><th>Policy</th><th>Leakage</th><th>Task utility</th><th>Max posterior risk</th><th>Risk threshold exceeded</th></tr></thead><tbody id="comparison"></tbody></table></div><p class="foot">Leakage = expected posterior best-guess probability minus prior vulnerability. Utility = expected correct requested answers, with refusals counted as failures.</p></div>
-<div class="panel"><h2>Explore the sequence</h2><label for="week">Week <span id="chosenWeek"></span></label><input id="week" type="range" min="1" value="1"><p id="requestText" class="muted"></p><h3>Cumulative leakage (percentage points)</h3><div id="riskBars"></div><h3>Task utility</h3><div id="utilityBars"></div><p class="foot">This interface explores the already computed exhaustive enumeration, not a live patient system. Change the threshold or horizon by rerunning the command-line demo.</p></div>
-<div class="panel"><h2>What is verified?</h2><p>Each disclosure event in an illustrative transcript is hash-linked to the previous record. A separately retained final digest detects edits and truncation, including rehashed edits to the anchored transcript.</p><details><summary>View checkpoint and test outcomes</summary><pre id="frame" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details><p class="foot">The hash chain does not guarantee completeness, authorized access, no copying, clinical validity or real-world confidentiality.</p></div>
-<p class="foot">All inputs and numbers are synthetic model outputs. This is a starting benchmark, not a validated health twin. Code and reproduction instructions accompany the repository.</p>
+</section>
+
+<section class="box" id="openness">
+<h2>How open is the fa&ccedil;ade each week?</h2>
+<p>Each window is one weekly request. The wider the opening, the more likely the recipient gets an answer.</p>
+<p id="opennessText"></p>
+<div class="facade" id="facade"></div>
+<p class="foot">Numbers show the chance of an answer, in percent. With the adaptive fa&ccedil;ade, some of these answers contain noise, so an open window does not always mean an exact answer.</p>
+</section>
+
+<section class="box">
+<h2>How it builds up, week by week</h2>
+<p>Each week the recipient asks for one signal: health, environment or social. Move the slider, or point at a chart, to see each week.</p>
+<div class="control"><label for="week">Week <span id="chosenWeek"></span></label><input id="week" type="range" min="1" value="1"><div class="muted" id="requestText"></div></div>
+<div class="charts">
+<div><h3>Leakage so far</h3><div class="foot">Percentage points. Lower is more private.</div><div id="riskChart"></div><ul class="key" id="riskKey"></ul></div>
+<div><h3>Usefulness so far</h3><div class="foot">Percent of requests answered correctly. Higher is more useful.</div><div id="utilityChart"></div><ul class="key" id="utilityKey"></ul></div>
+</div>
+<p class="foot" style="margin:18px 0 0">These results were calculated in advance. This is not a live patient system. To change the threshold or the number of weeks, run the command-line demo again.</p>
+</section>
+
+<section class="box">
+<h2>The four sharing rules compared</h2>
+<p class="muted" id="tableIntro"></p>
+<table><thead><tr><th scope="col">Sharing rule</th><th scope="col">Leakage</th><th scope="col">Usefulness</th><th scope="col">Highest possible<br>best-guess chance</th><th scope="col">Chance of going<br>over the limit</th></tr></thead><tbody id="comparison"></tbody></table>
+<details><summary>What do these words mean?</summary><dl>
+<dt>Leakage</dt><dd>How much better a recipient gets, on average, at guessing one hidden yes-or-no fact: here, an invented mobility limitation. Formally, it is the expected posterior best-guess probability minus the prior vulnerability.</dd>
+<dt>Percentage point (pp)</dt><dd id="ppExample"></dd>
+<dt>Usefulness (task utility)</dt><dd>The expected share of requested answers that are correct. A refusal counts as a failure.</dd>
+<dt>Highest possible best-guess chance (maximum posterior risk)</dt><dd>The recipient&rsquo;s chance of guessing correctly after the most revealing set of answers that could occur.</dd>
+<dt>Limit (threshold)</dt><dd>The highest best-guess chance the person accepts. The refusal-aware and adaptive rules check it before every answer. The other two do not.</dd>
+</dl></details>
+</section>
+
+<section class="box">
+<h2>What is verified?</h2>
+<p>Every sharing decision in this example record has a digital fingerprint (SHA-256) that also covers the record before it. The last fingerprint is kept separately, as a checkpoint. Like a tell-tale across a crack in a wall, it does not prevent change. It makes change visible.</p>
+<ol class="chain" id="chain"></ol>
+<ul class="tests" id="tests"></ul>
+<p><strong>Where this check stops:</strong> in this demo, the report holds both the record and the checkpoint. A real system would need a checkpoint controlled by someone else. The three tampering tests were chosen for this demo. They are not an outside security test.</p>
+<p class="foot">The chain does not guarantee completeness, authorized access, no copying, clinical validity or real-world confidentiality.</p>
+<details><summary>View the full checkpoint and test outcomes</summary><pre id="frame"></pre></details>
+</section>
+
+<section id="limits">
+<h2>What this pilot does not show</h2>
+<ul class="limits">
+<li>All inputs and numbers are synthetic model outputs. No real person&rsquo;s data is used.</li>
+<li>This is a starting benchmark, not a validated health twin, and it makes no clinical predictions.</li>
+<li>The probabilities are illustrative assumptions, not estimates from patient data.</li>
+<li>Usefulness means correct yes-or-no answers. It is not a clinical outcome or a quality-of-life score.</li>
+<li>The model has one hidden fact and one recipient, who knows only what the model describes. Real recipients may know more or work together.</li>
+<li>Closing the fa&ccedil;ade limits future sharing. It cannot undo past sharing.</li>
+</ul>
+</section>
+<p class="foot">Code and reproduction instructions accompany the repository.</p>
+</div>
 </main>
 <script type="application/json" id="data">{"model_version": "0.1.0", "weeks": 9, "threshold": 0.8, "prior_vulnerability": 0.5, "result": {"unrestricted": {"leakage": 0.3854388432353507, "utility": 0.9999999999999969, "worst_posterior": 0.9937731359002635, "threshold_breach_probability": 0.7645991424789456, "leakage_reduction_vs_fixed": -0.010455067227815196, "utility_retention_vs_fixed": 1.499999999999996}, "fixed": {"leakage": 0.38145075000000017, "utility": 0.6666666666666664, "worst_posterior": 0.9806630677389239, "threshold_breach_probability": 0.7222223138800001, "leakage_reduction_vs_fixed": 0.0, "utility_retention_vs_fixed": 1.0}, "refusal_aware": {"leakage": 0.2685664771719999, "utility": 0.3456957239777778, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "leakage_reduction_vs_fixed": 0.2959340696747883, "utility_retention_vs_fixed": 0.5185435859666669}, "adaptive": {"leakage": 0.2911610852628733, "utility": 0.2668457121924004, "worst_posterior": 0.7998062539708206, "threshold_breach_probability": 0, "leakage_reduction_vs_fixed": 0.2367007136232575, "utility_retention_vs_fixed": 0.40026856828860075}}, "timeline": {"unrestricted": [{"week": 1, "request": "health", "expected_vulnerability": 0.80375, "cumulative_leakage": 0.30374999999999996, "utility": 1.0, "worst_posterior": 0.8107416879795397, "threshold_breach_probability": 0.48874999999999996, "response_probability": 1.0, "histories": 2}, {"week": 2, "request": "environment", "expected_vulnerability": 0.80375, "cumulative_leakage": 0.30374999999999996, "utility": 1.0, "worst_posterior": 0.8669379144062689, "threshold_breach_probability": 0.6648499999999999, "response_probability": 1.0, "histories": 4}, {"week": 3, "request": "social", "expected_vulnerability": 0.80375, "cumulative_leakage": 0.30374999999999996, "utility": 1.0, "worst_posterior": 0.9130414740347919, "threshold_breach_probability": 0.6614749999999999, "response_probability": 1.0, "histories": 8}, {"week": 4, "request": "health", "expected_vulnerability": 0.84771925, "cumulative_leakage": 0.34771925000000004, "utility": 1.0, "worst_posterior": 0.962441122616734, "threshold_breach_probability": 0.671634065, "response_probability": 1.0, "histories": 16}, {"week": 5, "request": "environment", "expected_vulnerability": 0.8485900412, "cumulative_leakage": 0.34859004120000003, "utility": 1.0000000000000002, "worst_posterior": 0.966513093534122, "threshold_breach_probability": 0.6849075644, "response_probability": 1.0, "histories": 32}, {"week": 6, "request": "social", "expected_vulnerability": 0.8553212275000001, "cumulative_leakage": 0.35532122750000006, "utility": 1.0000000000000007, "worst_posterior": 0.9769578660117649, "threshold_breach_probability": 0.666290567248, "response_probability": 0.9999999999999997, "histories": 64}, {"week": 7, "request": "health", "expected_vulnerability": 0.88261997776172, "cumulative_leakage": 0.38261997776171996, "utility": 0.9999999999999997, "worst_posterior": 0.9899326237014572, "threshold_breach_probability": 0.76808002572544, "response_probability": 1.0000000000000002, "histories": 128}, {"week": 8, "request": "environment", "expected_vulnerability": 0.8830063669266944, "cumulative_leakage": 0.38300636692669443, "utility": 0.9999999999999979, "worst_posterior": 0.9909016979810585, "threshold_breach_probability": 0.7797804031005088, "response_probability": 0.9999999999999998, "histories": 256}, {"week": 9, "request": "social", "expected_vulnerability": 0.8854388432353507, "cumulative_leakage": 0.3854388432353507, "utility": 0.9999999999999969, "worst_posterior": 0.9937731359002635, "threshold_breach_probability": 0.7645991424789456, "response_probability": 1.0000000000000018, "histories": 512}], "fixed": [{"week": 1, "request": "health", "expected_vulnerability": 0.80375, "cumulative_leakage": 0.30374999999999996, "utility": 1.0, "worst_posterior": 0.8107416879795397, "threshold_breach_probability": 0.48874999999999996, "response_probability": 1.0, "histories": 2}, {"week": 2, "request": "environment", "expected_vulnerability": 0.80375, "cumulative_leakage": 0.30374999999999996, "utility": 1.0, "worst_posterior": 0.8669379144062689, "threshold_breach_probability": 0.6648499999999999, "response_probability": 1.0, "histories": 4}, {"week": 3, "request": "social", "expected_vulnerability": 0.80375, "cumulative_leakage": 0.30374999999999996, "utility": 0.6666666666666666, "worst_posterior": 0.8669379144062689, "threshold_breach_probability": 0.6648499999999999, "response_probability": 0.0, "histories": 4}, {"week": 4, "request": "health", "expected_vulnerability": 0.8309785000000001, "cumulative_leakage": 0.33097850000000006, "utility": 0.75, "worst_posterior": 0.9441660402572455, "threshold_breach_probability": 0.7073750000000001, "response_probability": 0.9999999999999998, "histories": 8}, {"week": 5, "request": "environment", "expected_vulnerability": 0.8333657000000001, "cumulative_leakage": 0.3333657000000001, "utility": 0.8, "worst_posterior": 0.9513691413137494, "threshold_breach_probability": 0.7073750000000001, "response_probability": 1.0, "histories": 16}, {"week": 6, "request": "social", "expected_vulnerability": 0.8333657000000001, "cumulative_leakage": 0.3333657000000001, "utility": 0.6666666666666666, "worst_posterior": 0.9513691413137494, "threshold_breach_probability": 0.7073750000000001, "response_probability": 0.0, "histories": 16}, {"week": 7, "request": "health", "expected_vulnerability": 0.8814507500000001, "cumulative_leakage": 0.38145075000000006, "utility": 0.7142857142857141, "worst_posterior": 0.9786043440060265, "threshold_breach_probability": 0.6716812078000001, "response_probability": 1.0, "histories": 32}, {"week": 8, "request": "environment", "expected_vulnerability": 0.8814507500000002, "cumulative_leakage": 0.38145075000000017, "utility": 0.7499999999999997, "worst_posterior": 0.9806630677389239, "threshold_breach_probability": 0.7222223138800001, "response_probability": 0.9999999999999998, "histories": 64}, {"week": 9, "request": "social", "expected_vulnerability": 0.8814507500000002, "cumulative_leakage": 0.38145075000000017, "utility": 0.6666666666666664, "worst_posterior": 0.9806630677389239, "threshold_breach_probability": 0.7222223138800001, "response_probability": 0.0, "histories": 64}], "refusal_aware": [{"week": 1, "request": "health", "expected_vulnerability": 0.5, "cumulative_leakage": 0.0, "utility": 0.0, "worst_posterior": 0.5, "threshold_breach_probability": 0, "response_probability": 0.0, "histories": 1}, {"week": 2, "request": "environment", "expected_vulnerability": 0.6825000000000001, "cumulative_leakage": 0.1825000000000001, "utility": 0.5, "worst_posterior": 0.6871794871794872, "threshold_breach_probability": 0, "response_probability": 1.0, "histories": 2}, {"week": 3, "request": "social", "expected_vulnerability": 0.70875, "cumulative_leakage": 0.20875, "utility": 0.6666666666666666, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "response_probability": 1.0, "histories": 4}, {"week": 4, "request": "health", "expected_vulnerability": 0.7087499999999999, "cumulative_leakage": 0.20874999999999988, "utility": 0.5, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "response_probability": 0.0, "histories": 4}, {"week": 5, "request": "environment", "expected_vulnerability": 0.7404519999999999, "cumulative_leakage": 0.2404519999999999, "utility": 0.46879, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "response_probability": 0.34395, "histories": 6}, {"week": 6, "request": "social", "expected_vulnerability": 0.7581640799999999, "cumulative_leakage": 0.2581640799999999, "utility": 0.4366498333333333, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "response_probability": 0.275949, "histories": 9}, {"week": 7, "request": "health", "expected_vulnerability": 0.7581640799999999, "cumulative_leakage": 0.2581640799999999, "utility": 0.3742712857142857, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "response_probability": 0.0, "histories": 9}, {"week": 8, "request": "environment", "expected_vulnerability": 0.7603098916, "cumulative_leakage": 0.26030989159999995, "utility": 0.36353432249999995, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "response_probability": 0.28837558, "histories": 15}, {"week": 9, "request": "social", "expected_vulnerability": 0.7685664771719999, "cumulative_leakage": 0.2685664771719999, "utility": 0.3456957239777778, "worst_posterior": 0.7995035046728971, "threshold_breach_probability": 0, "response_probability": 0.2029869358, "histories": 23}], "adaptive": [{"week": 1, "request": "health", "expected_vulnerability": 0.773375, "cumulative_leakage": 0.27337500000000003, "utility": 0.95, "worst_posterior": 0.7790252615463128, "threshold_breach_probability": 0, "response_probability": 1.0, "histories": 2}, {"week": 2, "request": "environment", "expected_vulnerability": 0.773375, "cumulative_leakage": 0.27337500000000003, "utility": 0.7877531249999999, "worst_posterior": 0.7980003067793704, "threshold_breach_probability": 0, "response_probability": 1.0, "histories": 4}, {"week": 3, "request": "social", "expected_vulnerability": 0.773375, "cumulative_leakage": 0.27337500000000003, "utility": 0.6334238208333334, "worst_posterior": 0.7988705388068336, "threshold_breach_probability": 0, "response_probability": 0.46353374999999997, "histories": 6}, {"week": 4, "request": "health", "expected_vulnerability": 0.7761761627025, "cumulative_leakage": 0.2761761627025, "utility": 0.5128342760125, "worst_posterior": 0.7988705388068336, "threshold_breach_probability": 0, "response_probability": 0.20921428575, "histories": 8}, {"week": 5, "request": "environment", "expected_vulnerability": 0.78095195868318, "cumulative_leakage": 0.28095195868318, "utility": 0.42939946837610005, "worst_posterior": 0.7988705388068336, "threshold_breach_probability": 0, "response_probability": 0.0956602378305, "histories": 10}, {"week": 6, "request": "social", "expected_vulnerability": 0.7863947866334074, "cumulative_leakage": 0.28639478663340745, "utility": 0.37214894667850035, "worst_posterior": 0.7988705388068336, "threshold_breach_probability": 0, "response_probability": 0.09566023783049998, "histories": 14}, {"week": 7, "request": "health", "expected_vulnerability": 0.790439820766942, "cumulative_leakage": 0.29043982076694197, "utility": 0.3277602380185075, "worst_posterior": 0.7988705388068336, "threshold_breach_probability": 0, "response_probability": 0.08054707296444771, "histories": 21}, {"week": 8, "request": "environment", "expected_vulnerability": 0.790439820766942, "cumulative_leakage": 0.29043982076694197, "utility": 0.2945393374206099, "worst_posterior": 0.7998062539708206, "threshold_breach_probability": 0, "response_probability": 0.07380021362226657, "histories": 34}, {"week": 9, "request": "social", "expected_vulnerability": 0.7911610852628733, "cumulative_leakage": 0.2911610852628733, "utility": 0.2668457121924004, "worst_posterior": 0.7998062539708206, "threshold_breach_probability": 0, "response_probability": 0.052100080568912154, "histories": 54}]}, "frame": {"records": [{"index": 1, "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000", "event": {"week": 1, "request": "health", "truthfulness": 0.95, "response": "0"}, "digest": "af2bd66c6277810c8033c3d80c0e03995b85381c014da53bb94fd21c07bf6d40"}, {"index": 2, "previous_hash": "af2bd66c6277810c8033c3d80c0e03995b85381c014da53bb94fd21c07bf6d40", "event": {"week": 2, "request": "environment", "truthfulness": 0.65, "response": "0"}, "digest": "e6c52d72f3f820ecca2872dbf827976c24993eccbc4150d6cf79489dfaf79b1a"}, {"index": 3, "previous_hash": "e6c52d72f3f820ecca2872dbf827976c24993eccbc4150d6cf79489dfaf79b1a", "event": {"week": 3, "request": "social", "truthfulness": null, "response": "DENIED"}, "digest": "e6874a2b157ac203b0c1281b28c87126a62e4eaecf58459c9d3a5813e20dbdd1"}, {"index": 4, "previous_hash": "e6874a2b157ac203b0c1281b28c87126a62e4eaecf58459c9d3a5813e20dbdd1", "event": {"week": 4, "request": "health", "truthfulness": null, "response": "DENIED"}, "digest": "5ee91cd0d994ba4ecb08c6d491d5b8983cdc8cf73d221180c21643ee315f3c7a"}, {"index": 5, "previous_hash": "5ee91cd0d994ba4ecb08c6d491d5b8983cdc8cf73d221180c21643ee315f3c7a", "event": {"week": 5, "request": "environment", "truthfulness": null, "response": "DENIED"}, "digest": "8d3f08c3090d848e69a9370b82e289ac3d4ce51f109719ce6a7f3b022ac02ff2"}, {"index": 6, "previous_hash": "8d3f08c3090d848e69a9370b82e289ac3d4ce51f109719ce6a7f3b022ac02ff2", "event": {"week": 6, "request": "social", "truthfulness": null, "response": "DENIED"}, "digest": "170c960fb93b093987067d81e3995bcb8e890e7f3eaca359eb3a7d91106f2625"}], "checkpoint": "170c960fb93b093987067d81e3995bcb8e890e7f3eaca359eb3a7d91106f2625", "original_valid": true, "alteration_detected": true, "rehashed_alteration_detected": true, "truncation_detected": true}, "pilot_meets_numerical_targets": false}</script>
 <script>
-const d=JSON.parse(document.getElementById('data').textContent);
-const names={unrestricted:"Unrestricted",fixed:"Fixed permissions",refusal_aware:"Refusal-aware",adaptive:"Adaptive façade"};
-const pc=x=>x===null?"N/A":(100*x).toFixed(1)+"%";
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+let d;
+try{d=JSON.parse($("data").textContent)}catch(e){$("problem").hidden=false;return}
+$("report").hidden=false;
+
+const rules={
+unrestricted:["Unrestricted","Answers every request exactly."],
+fixed:["Fixed permissions","Always shares health and environment. Always refuses social."],
+refusal_aware:["Refusal-aware","Answers exactly, or refuses if any answer could go over the limit."],
+adaptive:["Adaptive fa\u00e7ade","Answers exactly, adds noise to the answer, or refuses, to stay within the limit."]};
+const keys=Object.keys(rules),dash={unrestricted:"2 4",fixed:"",refusal_aware:"8 4",adaptive:""};
+const TARGET={leakage:.30,utility:.90};
+const none=x=>x===null||x===undefined;
+const pc=x=>none(x)?"N/A":(100*x).toFixed(1)+"%";
 const pp=x=>(100*x).toFixed(1)+" pp";
-const a=d.result.adaptive;
-document.getElementById("note").textContent="Pilot "+d.model_version+" · "+d.weeks+" synthetic weekly requests · recipient threshold "+pc(d.threshold)+". "+(d.pilot_meets_numerical_targets?"Numerical targets met in this pilot only.":"Numerical targets not met in this pilot. The research gap remains open.");
-document.getElementById("leakage").textContent=pc(a.leakage_reduction_vs_fixed);
-document.getElementById("utility").textContent=pc(a.utility_retention_vs_fixed);
-const keys=["alteration_detected","rehashed_alteration_detected","truncation_detected"];
-document.getElementById("integrity").textContent=keys.filter(k=>d.frame[k]).length+"/"+keys.length;
-let tbody=document.getElementById("comparison");
-Object.keys(names).forEach(k=>{let o=d.result[k],tr=document.createElement("tr");[names[k],pp(o.leakage),pc(o.utility),pc(o.worst_posterior),pc(o.threshold_breach_probability)].forEach(v=>{let td=document.createElement("td");td.textContent=v;tr.append(td)});tbody.append(tr)});
-let range=document.getElementById("week");range.max=d.weeks;range.value=d.weeks;
-function bar(target,name,val,max,formatted,adaptive){let e=document.createElement("div");e.className="track";let l=document.createElement("span");l.textContent=name;let b=document.createElement("div");b.className="bar"+(adaptive?" gold":"");let i=document.createElement("i");i.style.width=Math.max(0,Math.min(100,100*val/max))+"%";b.append(i);let out=document.createElement("span");out.textContent=formatted;out.style.textAlign="right";e.append(l,b,out);target.append(e)}
-function render(){let w=Number(range.value);document.getElementById("chosenWeek").textContent=w+" / "+d.weeks;document.getElementById("requestText").textContent="Requested signal: "+d.timeline.fixed[w-1].request;let rb=document.getElementById("riskBars"),ub=document.getElementById("utilityBars");rb.replaceChildren();ub.replaceChildren();Object.keys(names).forEach(k=>{let row=d.timeline[k][w-1];bar(rb,names[k],row.cumulative_leakage,1-d.prior_vulnerability,pp(row.cumulative_leakage),k==="adaptive");bar(ub,names[k],row.utility,1,pc(row.utility),k==="adaptive")})}
+const a=d.result.adaptive,r=d.result.refusal_aware;
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function sv(tag,attrs,text){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;return e}
+const change=x=>none(x)?"N/A":Math.abs(x)<5e-4?"no change":pc(Math.abs(x))+(x>0?" less":" more");
+
+/* Result */
+const met=d.pilot_meets_numerical_targets;
+const leakMet=!none(a.leakage_reduction_vs_fixed)&&a.leakage_reduction_vs_fixed>=TARGET.leakage;
+const utilMet=!none(a.utility_retention_vs_fixed)&&a.utility_retention_vs_fixed>=TARGET.utility;
+$("resultStatus").classList.toggle("met",met);
+$("resultStatus").textContent=met?"Numerical targets met in this pilot only":"Numerical targets not met in this pilot";
+$("resultTitle").textContent=met?"The adaptive fa\u00e7ade reached both targets":leakMet?"The adaptive fa\u00e7ade reduced leakage enough, but lost too much usefulness":utilMet?"The adaptive fa\u00e7ade stayed useful, but did not reduce leakage enough":"The adaptive fa\u00e7ade does not yet protect enough or stay useful enough";
+$("resultText").textContent="Leakage compared with fixed permissions: "+change(a.leakage_reduction_vs_fixed)+" (target: at least 30% less). Usefulness kept: "+pc(a.utility_retention_vs_fixed)+" (target: at least 90%).";
+const open="The research gap remains open: how to stay useful while limiting what others can learn.";
+const simpler=r.leakage<a.leakage&&r.utility>a.utility?"The simpler refusal-aware rule did better on both: "+change(r.leakage_reduction_vs_fixed)+" leakage, with "+pc(r.utility_retention_vs_fixed)+" of usefulness kept. ":"";
+$("resultCompare").textContent=simpler+(met?"":open);
+$("resultMeaning").textContent="In absolute terms, fixed permissions answer "+pc(d.result.fixed.utility)+" of requests correctly and the adaptive fa\u00e7ade answers "+pc(a.utility)+". "+(simpler&&!met?"This is a useful negative result: in this model, adapting the answers brought no advantage. ":"")+"It is a finding about this model, not a guarantee of privacy for real people.";
+$("note").textContent="Pilot "+d.model_version+" \u00b7 "+d.weeks+" synthetic weekly requests \u00b7 limit on a recipient\u2019s best-guess chance (threshold): "+pc(d.threshold);
+
+/* Layers */
+$("leakage").textContent=pc(a.leakage_reduction_vs_fixed);
+$("utility").textContent=pc(a.utility_retention_vs_fixed);
+function meter(id,value,target){const m=$(id);if(none(value)){m.remove();return}
+const fill=el("i"),tick=el("b"),lab=el("span","target "+Math.round(100*target)+"%");
+fill.style.width=100*Math.max(0,Math.min(1,value))+"%";tick.style.left=lab.style.left=100*target+"%";
+if(target>.8){lab.style.left="auto";lab.style.right="0";lab.style.transform="none"}m.append(fill,tick,lab)}
+meter("leakageMeter",a.leakage_reduction_vs_fixed,TARGET.leakage);
+meter("utilityMeter",a.utility_retention_vs_fixed,TARGET.utility);
+const attacks=["alteration_detected","rehashed_alteration_detected","truncation_detected"];
+$("integrity").textContent=attacks.filter(k=>d.frame[k]).length+" of "+attacks.length;
+attacks.forEach(k=>$("integrityPips").append(el("i",undefined,d.frame[k]?"on":"")));
+
+/* Example: first weekly answer under unrestricted sharing */
+const first=d.timeline.unrestricted[0];
+$("exampleText").textContent="Imagine a recipient trying to guess one hidden fact: does this person have a mobility limitation? At first, their best guess is right "+pc(d.prior_vulnerability)+" of the time. After seeing one exact "+first.request+" answer, it is right "+pc(first.expected_vulnerability)+" of the time, although the person never mentioned the limitation.";
+[["Before sharing",d.prior_vulnerability,""],["After one answer",first.expected_vulnerability,"after"]].forEach(g=>{const t=el("div"),f=el("i",undefined,g[2]);f.style.width=100*g[1]+"%";t.append(f);$("guess").append(el("span",g[0]),t,el("strong",pc(g[1])))});
+
+/* Facade: chance of an answer per week */
+const ans=k=>d.timeline[k].map(o=>o.response_probability),pct=x=>{const n=Math.round(100*x);return n===0&&x>1e-9?"<1":String(n)};
+const head=el("div",undefined,"floor weeks"),nums=el("div",undefined,"windows");head.append(el("span","Week"),nums);d.timeline.fixed.forEach(o=>nums.append(el("span",o.week)));$("facade").append(head);
+keys.forEach(k=>{const f=el("div",undefined,"floor"),w=el("div",undefined,"windows");w.setAttribute("role","img");
+w.setAttribute("aria-label","Chance of an answer by week: "+ans(k).map((x,i)=>"week "+(i+1)+", "+pct(x)+" percent").join("; "));
+ans(k).forEach(x=>{const c=el("div"),pane=el("div",undefined,"pane"),o=el("i");o.style.width=100*Math.min(1,x)+"%";pane.append(o);c.append(pane,el("span",pct(x)));w.append(c)});f.append(el("b",rules[k][0]),w);$("facade").append(f)});
+const ad=ans("adaptive"),drop=ad[d.weeks-1]<ad[0]-.05;
+if(drop)$("opennessText").textContent="The adaptive fa\u00e7ade opens wide at the start, then has little room left under the "+pc(d.threshold)+" limit and mostly closes. Its chance of answering falls from "+pc(ad[0])+" in week 1 to "+pc(ad[d.weeks-1])+" in week "+d.weeks+". This is the main reason its usefulness drops.";
+else $("opennessText").remove();
+
+/* Comparison table */
+$("tableIntro").textContent="Totals after "+d.weeks+(d.weeks===1?" weekly request.":" weekly requests.")+" The limit is "+pc(d.threshold)+". Fixed permissions are the baseline.";
+keys.forEach(k=>{const o=d.result[k],tr=el("tr"),th=el("th",rules[k][0]);th.scope="row";th.append(el("small",rules[k][1]));tr.append(th);
+[["Leakage",pp(o.leakage),k==="fixed"?"baseline":change(o.leakage_reduction_vs_fixed)],
+["Usefulness",pc(o.utility),k==="fixed"?"baseline":none(o.utility_retention_vs_fixed)?"N/A":pc(o.utility_retention_vs_fixed)+" of baseline"],
+["Highest possible best-guess chance",pc(o.worst_posterior)],["Chance of going over the limit",pc(o.threshold_breach_probability)]].forEach(c=>{
+const td=el("td",c[1]);td.dataset.label=c[0];if(c[2])td.append(el("small",c[2]));tr.append(td)});$("comparison").append(tr)});
+const last=d.timeline.adaptive[d.weeks-1];
+$("ppExample").textContent="The gap between two percentages. With the adaptive fa\u00e7ade, the recipient\u2019s average best-guess chance goes from "+pc(d.prior_vulnerability)+" to "+pc(last.expected_vulnerability)+" by week "+d.weeks+", a gain of "+pp(last.cumulative_leakage)+".";
+
+/* Charts */
+const W=480,H=270,L=44,R=14,T=14,B=34,range=$("week");
+range.max=d.weeks;range.value=d.weeks;
+const X=w=>d.weeks===1?(L+W-R)/2:L+(w-1)/(d.weeks-1)*(W-L-R);
+function chart(host,keyHost,field,max,step,fmt,title){
+const Y=v=>H-B-v/max*(H-T-B),s=sv("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":title+" The values for the chosen week are listed below."});
+for(let i=0;i*step<=max+1e-9;i++){const v=i*step;s.append(sv("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:i?"#e3ecec":"#9db3b5"}),sv("text",{x:L-8,y:Y(v)+4,"text-anchor":"end"},Math.round(100*v)))}
+for(let w=1;w<=d.weeks;w++)s.append(sv("text",{x:X(w),y:H-10,"text-anchor":"middle"},w));
+const hair=sv("line",{y1:T,y2:H-B,stroke:"#173b46","stroke-width":1});s.append(hair);
+const dots={},vals={};
+keys.forEach(k=>{const c="var(--c-"+k+")",rows=d.timeline[k];
+s.append(sv("polyline",{points:rows.map(o=>X(o.week)+","+Y(o[field])).join(" "),fill:"none",style:"stroke:"+c,"stroke-width":k==="adaptive"?3:2,"stroke-dasharray":dash[k],"stroke-linejoin":"round"}));
+const li=el("li"),mark=sv("svg",{viewBox:"0 0 30 10","aria-hidden":"true"});mark.append(sv("line",{x1:1,x2:29,y1:5,y2:5,style:"stroke:"+c,"stroke-width":3,"stroke-dasharray":dash[k]}));
+vals[k]=el("strong");li.append(mark,el("span",rules[k][0]),vals[k]);$(keyHost).append(li)});
+keys.forEach(k=>{dots[k]=sv("circle",{r:5,style:"fill:var(--c-"+k+")",stroke:"#fff","stroke-width":2});s.append(dots[k])});
+function pick(e){const b=s.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W;
+const w=d.weeks===1?1:Math.max(1,Math.min(d.weeks,Math.round(1+(x-L)/(W-L-R)*(d.weeks-1))));if(w!==Number(range.value)){range.value=w;render()}}
+s.addEventListener("pointermove",pick);s.addEventListener("pointerdown",pick);$(host).append(s);
+return w=>{hair.setAttribute("x1",X(w));hair.setAttribute("x2",X(w));keys.forEach(k=>{const v=d.timeline[k][w-1][field];dots[k].setAttribute("cx",X(w));dots[k].setAttribute("cy",Y(v));vals[k].textContent=fmt(v)})}}
+const draw=[chart("riskChart","riskKey","cumulative_leakage",1-d.prior_vulnerability,.1,pp,"Line chart of leakage by week for the four sharing rules."),
+chart("utilityChart","utilityKey","utility",1,.25,pc,"Line chart of usefulness by week for the four sharing rules.")];
+function render(){const w=Number(range.value);$("chosenWeek").textContent=w+" of "+d.weeks;const q=d.timeline.fixed[w-1].request;
+$("requestText").textContent="Requested signal: "+q;range.setAttribute("aria-valuetext","Week "+w+" of "+d.weeks+", requested signal: "+q);draw.forEach(f=>f(w))}
 range.addEventListener("input",render);render();
-document.getElementById("frame").textContent=JSON.stringify({checkpoint:d.frame.checkpoint,original_valid:d.frame.original_valid,alteration_detected:d.frame.alteration_detected,rehashed_alteration_detected:d.frame.rehashed_alteration_detected,truncation_detected:d.frame.truncation_detected},null,2);
+
+/* Record */
+(d.frame.records||[]).forEach(x=>{const e=x.event,li=el("li");
+li.append(el("b","Week "+e.week+": "+e.request),el("div",e.truthfulness===null?"Refused":e.truthfulness===1?"Shared exactly":"Shared with noise ("+Math.round(100*e.truthfulness)+"% accurate)"),el("code",x.digest.slice(0,8)+"\u2026"));$("chain").append(li)});
+const seal=el("li",undefined,"seal");seal.append(el("b","Checkpoint"),el("div","Last fingerprint, kept separately"),el("code",d.frame.checkpoint.slice(0,8)+"\u2026"));$("chain").append(seal);
+[["original_valid","The original record is checked","Passes","Fails"],["alteration_detected","Someone edits one record","Detected","Not detected"],["rehashed_alteration_detected","Someone edits a record and recalculates every fingerprint","Detected","Not detected"],["truncation_detected","Someone removes the last record","Detected","Not detected"]].forEach(t=>{const ok=d.frame[t[0]],li=el("li");li.append(el("span",t[1]),el("span",(ok?"\u2713 ":"\u2717 ")+(ok?t[2]:t[3]),"status"+(ok?" met":"")));$("tests").append(li)});
+$("frame").textContent=JSON.stringify({checkpoint:d.frame.checkpoint,original_valid:d.frame.original_valid,alteration_detected:d.frame.alteration_detected,rehashed_alteration_detected:d.frame.rehashed_alteration_detected,truncation_detected:d.frame.truncation_detected},null,2);
+})();
 </script>
 </body></html>
